@@ -21,3 +21,6 @@ Standalone layout fix: #app is now position:fixed with all four edges at 0 inste
 
 ## Build 0.2.2
 Home Screen (display-mode: standalone) only: desktop icons roughly 2x larger, taskbar reduced to a fixed 64px and pinned to the bottom edge. Cache bumped to v04.
+
+## Build 0.2.3
+Home Screen icons reduced ~10%, taskbar lowered/shortened to 56px, music art banner hidden while a video plays (returns for audio). Cache v05.

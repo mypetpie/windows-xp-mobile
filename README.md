@@ -18,3 +18,6 @@ The alarm remains foreground-only; this build does not add background alarm deli
 
 ## Build 0.2.1
 Standalone layout fix: #app is now position:fixed with all four edges at 0 instead of height:100vh/100dvh (which resolved short in iOS Home Screen mode). Taskbar now extends through the bottom safe area. Service worker cache bumped to v03.
+
+## Build 0.2.2
+Home Screen (display-mode: standalone) only: desktop icons roughly 2x larger, taskbar reduced to a fixed 64px and pinned to the bottom edge. Cache bumped to v04.

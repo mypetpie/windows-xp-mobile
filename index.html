@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#245edb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="XP Mobile">
+<link rel="manifest" href="manifest.json">
+<title>Windows XP Mobile</title>
+<style>
+:root{--blue:#245edb;--blue2:#3c81f3;--navy:#0831a7;--silver:#ece9d8;--border:#7f9db9;--text:#111}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Tahoma,Verdana,sans-serif;color:var(--text);overflow:hidden}
+body{background:#3a8fce url('') center/cover fixed;display:flex;flex-direction:column}
+#desktop{position:relative;flex:1;min-height:0;padding:16px 12px 10px;background:linear-gradient(145deg,#1683c7,#58b6dc 48%,#2376b7)}
+#wallpaper-note{position:absolute;right:12px;bottom:12px;color:#ffffff80;font-size:10px;pointer-events:none}
+.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;max-width:390px}
+.desktop-icon{border:1px solid transparent;background:transparent;color:white;text-shadow:1px 1px 2px #123;text-align:center;padding:5px 2px;font:12px Tahoma;min-height:78px;border-radius:3px}
+.desktop-icon:active,.desktop-icon:focus{background:#174b9b88;border:1px dotted white;outline:0}
+.glyph{display:block;font-size:30px;line-height:38px;filter:drop-shadow(1px 2px 1px #245)}
+#taskbar{height:48px;flex:none;background:linear-gradient(#3c8cf4 0%,#2466d5 12%,#1c50bf 65%,#1945a5 100%);border-top:1px solid #75aaff;display:flex;align-items:center;padding:4px 7px;gap:7px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+#start{height:36px;min-width:92px;border:1px solid #22651b;border-radius:16px 8px 8px 16px;background:linear-gradient(#8be46b,#39a323 45%,#247b16);color:white;text-shadow:1px 1px 2px #164d0d;font:bold 15px Tahoma;box-shadow:inset 1px 1px #c5ffad;display:flex;align-items:center;justify-content:center;gap:5px}
+#tasklabel{color:white;font-size:11px;text-shadow:1px 1px #123;flex:1;overflow:hidden;white-space:nowrap}
+#clock{color:white;font-size:11px;text-shadow:1px 1px #123;padding:0 5px}
+.window{position:absolute;left:4%;top:7%;width:92%;height:82%;max-height:690px;background:var(--silver);border:1px solid #0831a7;border-radius:8px 8px 3px 3px;box-shadow:2px 4px 12px #1238;display:none;flex-direction:column;overflow:hidden}
+.window.open{display:flex}
+.titlebar{height:34px;flex:none;background:linear-gradient(90deg,#0754bd,#3d8cf4 55%,#0754bd);color:white;display:flex;align-items:center;padding:0 6px 0 9px;font:bold 13px Tahoma;text-shadow:1px 1px #123;gap:7px}
+.titlebar .winname{flex:1}
+.winbtn{width:22px;height:22px;border:1px solid white;border-radius:3px;background:linear-gradient(#8fc4ff,#2368c9);color:white;font:bold 14px/16px Tahoma;padding:0}
+.toolbar{height:34px;display:flex;align-items:center;gap:5px;padding:4px 7px;background:#f5f4ed;border-bottom:1px solid #c8c5b7}
+.xpbtn{font:12px Tahoma;background:linear-gradient(#fff,#e4e1d5);border:1px solid #9b9a8e;border-radius:3px;padding:5px 9px;color:#111}
+.address{font:12px Tahoma;background:white;border:1px solid #9b9a8e;padding:5px;flex:1;min-width:0}
+.content{padding:12px;overflow:auto;flex:1;background:white}
+.sectiontitle{font:bold 16px Tahoma;color:#1456a0;margin:0 0 12px}
+.filegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
+.fileitem{border:1px solid transparent;background:white;text-align:center;padding:7px 2px;font:11px Tahoma;min-width:0;overflow-wrap:anywhere}
+.fileitem:active{background:#dbeafe;border:1px dotted #246}
+.fileemoji{font-size:29px;display:block;margin-bottom:4px}
+.muted{color:#555;font-size:12px;line-height:1.5}
+.player{display:flex;flex-direction:column;gap:12px}
+.art{height:150px;background:linear-gradient(135deg,#0b4c9b,#72b9f2);border:1px solid #6b8cae;display:grid;place-items:center;color:white;font-size:60px;text-shadow:2px 2px #123}
+#nowplaying{font-weight:bold;font-size:14px}
+.controls{display:flex;justify-content:center;gap:10px}
+.controls button{min-width:48px;height:38px}
+audio{width:100%}
+.row{display:flex;gap:8px;align-items:center;margin:9px 0}
+.row label{font-size:12px;min-width:78px}
+.row input,.row select{font:13px Tahoma;padding:7px;border:1px solid #8b8b8b;min-width:0;flex:1}
+.alarm{border:1px solid #c4c0b5;background:#f8f7f1;padding:9px;margin:8px 0;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.startmenu{position:absolute;bottom:47px;left:5px;width:min(310px,90vw);background:#f5f5f5;border:2px solid #245edb;box-shadow:2px 3px 10px #1238;display:none;z-index:20;border-radius:5px 5px 0 0;overflow:hidden}
+.startmenu.show{display:block}
+.starthead{background:linear-gradient(90deg,#0754bd,#4c9bf7);color:white;padding:12px;font-weight:bold}
+.startbody{display:grid;grid-template-columns:1fr 1fr;min-height:210px}
+.startcol{padding:7px}
+.startitem{padding:10px 6px;font-size:12px;border-radius:3px}
+.startitem:active{background:#dceaff}
+.startfoot{background:#245edb;color:white;text-align:right;padding:8px;font-size:12px}
+#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:62px;background:#fffbdc;border:1px solid #b9a35a;padding:8px 12px;font:12px Tahoma;box-shadow:1px 2px 6px #1235;display:none;max-width:90%;z-index:30}
+@media(min-width:600px){#desktop{padding:24px}.icons{grid-template-columns:repeat(2,90px)}.window{left:20%;width:60%;top:8%;height:80%}}
+</style>
+</head>
+<body>
+<main id="desktop">
+  <div class="icons">
+    <button class="desktop-icon" data-open="files"><span class="glyph">🖥️</span>My Computer</button>
+    <button class="desktop-icon" data-open="media"><span class="glyph">🎵</span>Windows Media Player</button>
+    <button class="desktop-icon" data-open="alarms"><span class="glyph">⏰</span>Alarms</button>
+    <button class="desktop-icon" data-open="files"><span class="glyph">📁</span>My Documents</button>
+    <button class="desktop-icon" data-open="photos"><span class="glyph">🖼️</span>Pictures</button>
+    <button class="desktop-icon" data-open="about"><span class="glyph">❔</span>About XP Mobile</button>
+  </div>
+  <div id="wallpaper-note">Windows XP Mobile · Preview build</div>
+
+  <section class="window" id="win-files">
+    <div class="titlebar"><span>🖥️</span><span class="winname">My Computer</span><button class="winbtn" data-min>_</button><button class="winbtn" data-close>×</button></div>
+    <div class="toolbar"><button class="xpbtn" id="pickfiles">＋ Add files</button><button class="xpbtn" id="pickfolder">＋ Folder</button></div>
+    <div class="content"><h2 class="sectiontitle">Files on this computer</h2><p class="muted">Choose files from the iPhone Files app, including iCloud Drive and connected cloud providers. iOS only grants access to items you select.</p><div id="filelist" class="filegrid"><div class="fileitem"><span class="fileemoji">📂</span>Choose Add files to begin</div></div></div>
+  </section>
+
+  <section class="window" id="win-media">
+    <div class="titlebar"><span>🎵</span><span class="winname">Windows Media Player</span><button class="winbtn" data-min>_</button><button class="winbtn" data-close>×</button></div>
+    <div class="toolbar"><button class="xpbtn" id="addmusic">Add music</button></div>
+    <div class="content player"><div class="art">♪</div><div><div id="nowplaying">No track selected</div><div class="muted">Windows Media Player · Library</div></div><audio id="audio" controls></audio><div class="controls"><button class="xpbtn" id="prev">|◀</button><button class="xpbtn" id="play">▶ / ❚❚</button><button class="xpbtn" id="next">▶|</button></div><div id="playlist" class="muted">Your music library is empty. Tap Add music to select audio from Files.</div></div>
+  </section>
+
+  <section class="window" id="win-alarms">
+    <div class="titlebar"><span>⏰</span><span class="winname">Alarms & Clock</span><button class="winbtn" data-min>_</button><button class="winbtn" data-close>×</button></div>
+    <div class="content"><h2 class="sectiontitle">Alarm Clock</h2><p class="muted">Create reminders. In this first preview, alarms are stored on this device and checked while the app is open. Reliable background alerts will require a later notification-service stage.</p><div class="row"><label>Time</label><input id="alarmtime" type="time" value="07:00"></div><div class="row"><label>Label</label><input id="alarmlabel" type="text" placeholder="Wake up"></div><div class="row"><button class="xpbtn" id="addalarm">Add alarm</button></div><div id="alarmlist"></div></div>
+  </section>
+
+  <section class="window" id="win-photos">
+    <div class="titlebar"><span>🖼️</span><span class="winname">My Pictures</span><button class="winbtn" data-close>×</button></div>
+    <div class="toolbar"><button class="xpbtn" id="addphotos">Add pictures</button></div>
+    <div class="content"><h2 class="sectiontitle">Picture Viewer</h2><div id="photolist" class="filegrid"><p class="muted">Select pictures from your iPhone or cloud storage.</p></div></div>
+  </section>
+
+  <section class="window" id="win-about">
+    <div class="titlebar"><span>❔</span><span class="winname">About XP Mobile</span><button class="winbtn" data-close>×</button></div>
+    <div class="content"><h2 class="sectiontitle">Windows XP Mobile</h2><p>This is the first interactive prototype of a Windows XP-inspired mobile desktop.</p><p class="muted">Build 0.1 · Designed for iPhone · Not affiliated with Microsoft.</p></div>
+  </section>
+
+  <div class="startmenu" id="startmenu"><div class="starthead">👤 User</div><div class="startbody"><div class="startcol"><div class="startitem" data-open="files">🖥️ My Computer</div><div class="startitem" data-open="media">🎵 Media Player</div><div class="startitem" data-open="photos">🖼️ My Pictures</div></div><div class="startcol"><div class="startitem" data-open="alarms">⏰ Alarms</div><div class="startitem" data-open="about">❔ About</div></div></div><div class="startfoot">Turn Off Computer</div></div>
+  <div id="toast"></div>
+</main>
+<footer id="taskbar"><button id="start"><span>🪟</span> start</button><span id="tasklabel">Windows XP Mobile</span><span id="clock"></span></footer>
+<input id="fileinput" type="file" multiple hidden>
+<input id="audioinput" type="file" accept="audio/*" multiple hidden>
+<input id="imageinput" type="file" accept="image/*" multiple hidden>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let tracks=[],trackIndex=0,alarms=JSON.parse(localStorage.getItem('xp-alarms')||'[]'),chosenFiles=[];
+function toast(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2600)}
+function openWin(name){$$('.window').forEach(w=>w.classList.remove('open'));$('#win-'+name).classList.add('open');$('#startmenu').classList.remove('show');$('#tasklabel').textContent=$('#win-'+name+' .winname').textContent}
+function closeWin(el){el.closest('.window').classList.remove('open');$('#tasklabel').textContent='Windows XP Mobile'}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openWin(b.dataset.open)));
+$$('[data-close]').forEach(b=>b.addEventListener('click',e=>closeWin(e.currentTarget)));
+$$('[data-min]').forEach(b=>b.addEventListener('click',e=>{e.currentTarget.closest('.window').classList.remove('open');$('#tasklabel').textContent='Windows XP Mobile'}));
+$('#start').onclick=()=>$('#startmenu').classList.toggle('show');
+$('#desktop').addEventListener('click',e=>{if(!e.target.closest('#start')&&!e.target.closest('#startmenu'))$('#startmenu').classList.remove('show')});
+function fileIcon(f){let n=f.name.toLowerCase();if(/\.(mp3|m4a|wav|aac|ogg)$/.test(n))return '🎵';if(/\.(jpg|jpeg|png|gif|heic|webp)$/.test(n))return '🖼️';if(/\.(mp4|mov|m4v)$/.test(n))return '🎬';if(/\.pdf$/.test(n))return '📕';return '📄'}
+function showFiles(files){const list=$('#filelist');if(!files.length)return;for(const f of files){chosenFiles.push(f);let d=document.createElement('button');d.className='fileitem';d.innerHTML='<span class="fileemoji">'+fileIcon(f)+'</span>';let name=document.createElement('span');name.textContent=f.name;d.append(name);d.onclick=()=>{if(f.type.startsWith('audio/'))playFile(f);else if(f.type.startsWith('image/')){let u=URL.createObjectURL(f);let img=window.open();if(img)img.document.write('<img src="'+u+'" style="max-width:100%">')}else toast(f.name+' selected')};list.append(d)}}
+$('#pickfiles').onclick=()=>$('#fileinput').click();$('#pickfolder').onclick=()=>toast('Use Add files and select items from Files. Folder-level access can be added in a later build.');
+$('#fileinput').onchange=e=>showFiles([...e.target.files]);
+function playFile(f){const u=URL.createObjectURL(f);$('#audio').src=u;$('#nowplaying').textContent=f.name;$('#audio').play().catch(()=>{});openWin('media')}
+function setTrack(i){if(!tracks.length)return;trackIndex=(i+tracks.length)%tracks.length;playFile(tracks[trackIndex])}
+$('#addmusic').onclick=()=>$('#audioinput').click();$('#audioinput').onchange=e=>{tracks.push(...e.target.files);$('#playlist').textContent=tracks.map((t,i)=>(i+1)+'. '+t.name).join(' · ');if(tracks.length)setTrack(tracks.length-e.target.files.length)};
+$('#play').onclick=()=>{const a=$('#audio');if(!a.src){toast('Add music first');return}a.paused?a.play():a.pause()};$('#prev').onclick=()=>setTrack(trackIndex-1);$('#next').onclick=()=>setTrack(trackIndex+1);
+$('#addphotos').onclick=()=>$('#imageinput').click();$('#imageinput').onchange=e=>{for(const f of e.target.files){let u=URL.createObjectURL(f),img=document.createElement('img');img.src=u;img.alt=f.name;img.style='width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #9b9a8e';$('#photolist').append(img)}};
+function renderAlarms(){$('#alarmlist').innerHTML='';alarms.forEach((a,i)=>{let d=document.createElement('div');d.className='alarm';let span=document.createElement('span');span.textContent=a.time+' — '+a.label;let b=document.createElement('button');b.className='xpbtn';b.textContent='Delete';b.onclick=()=>{alarms.splice(i,1);saveAlarms()};d.append(span,b);$('#alarmlist').append(d)})}
+function saveAlarms(){localStorage.setItem('xp-alarms',JSON.stringify(alarms));renderAlarms()}
+$('#addalarm').onclick=()=>{const time=$('#alarmtime').value;if(!time){toast('Choose a time');return}alarms.push({time,label:$('#alarmlabel').value||'Alarm'});saveAlarms();toast('Alarm saved on this device')};
+setInterval(()=>{const d=new Date();$('#clock').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});const key=d.toDateString()+' '+d.getHours()+':'+d.getMinutes();alarms.forEach(a=>{if(a.time===String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')&&localStorage.getItem('xp-fired')!==key){localStorage.setItem('xp-fired',key);toast('⏰ '+a.label);if('vibrate'in navigator)navigator.vibrate?.([300,150,300])}})},15000);
+renderAlarms();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Windows XP Mobile",
+  "short_name": "XP Mobile",
+  "id": "/xp-mobile/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#3a8fce",
+  "theme_color": "#245edb",
+  "description": "A Windows XP-inspired media and file desktop for iPhone."
+}

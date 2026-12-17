@@ -53,6 +53,8 @@ button,input{font:inherit}#app{position:fixed;top:0;right:0;bottom:0;left:0;disp
 #taskbar{height:56px;min-height:56px;padding:5px 7px 10px}
 #start{height:38px}
 }
+#tasklabel,#clock{display:none}
+#statusbar{position:absolute;top:0;left:0;right:0;height:var(--safe-top);background:linear-gradient(#18c5c0,#0fa9a9);z-index:50;pointer-events:none}
 </style></head>
 <body><div id="app"><main id="desktop">
 <div class="icons">
@@ -72,7 +74,7 @@ button,input{font:inherit}#app{position:fixed;top:0;right:0;bottom:0;left:0;disp
 <div class="window" id="win-about"><div class="titlebar"><span>❔</span><span class="winname">About XP Mobile</span><button class="winbtn" data-close>×</button></div><div class="content"><h2 class="sectiontitle">Windows XP Mobile</h2><p>Build 0.2 fixes standalone layout, video playback, and full-size image viewing.</p><p class="muted">Not affiliated with Microsoft.</p></div></div>
 <div class="startmenu" id="startmenu"><div class="starthead">👤 User</div><div class="startbody"><div class="startcol"><button class="startitem" data-open="files">🖥️ My Computer</button><button class="startitem" data-open="media">🎵 Media Player</button><button class="startitem" data-open="photos">🖼️ My Pictures</button></div><div class="startcol"><button class="startitem" data-open="alarms">⏰ Alarms</button><button class="startitem" data-open="about">❔ About</button></div></div><div class="startfoot">Turn Off Computer</div></div>
 <div id="toast"></div><div id="image-viewer"><div class="viewerbar"><span>🖼️</span><span id="viewer-title">Picture Viewer</span><button class="winbtn" id="close-viewer">×</button></div><img id="full-image" alt=""></div>
-</main><footer id="taskbar"><button id="start">🪟 start</button><span id="tasklabel">Windows XP Mobile</span><span id="clock"></span></footer></div>
+</main><div id="statusbar"></div><footer id="taskbar"><button id="start">🪟 start</button><span id="tasklabel">Windows XP Mobile</span><span id="clock"></span></footer></div>
 <input id="fileinput" type="file" multiple hidden><input id="audioinput" type="file" accept="audio/*" multiple hidden><input id="videoinput" type="file" accept="video/*" hidden><input id="imageinput" type="file" accept="image/*" multiple hidden>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let tracks=[],trackIndex=0,alarms=JSON.parse(localStorage.getItem('xp-alarms')||'[]'),urls=[];

@@ -1,26 +1,16 @@
-# Windows XP Mobile — starter prototype
+# Windows XP Mobile — Build 0.2
 
-This is a phone-friendly PWA prototype. It is not a native iOS app.
+This release is limited to the three reported bugs:
+1. iPhone standalone layout: viewport-fit, safe-area padding, dynamic viewport height, and fixed icon sizing/grid.
+2. Video playback: select a video from the Files picker or My Computer; playback uses an HTML5 video element with iOS inline playback controls.
+3. Full-size pictures: image thumbnails open a dedicated viewer using object-fit: contain so the complete image is visible at the largest size that fits.
 
-## Included in this first build
-- XP-inspired desktop, Start menu, taskbar, and app windows
-- File picker for files exposed by the iOS Files picker (including iCloud Drive and installed cloud providers)
-- Basic audio playback for selected audio files
-- Basic image preview gallery
-- Alarm list saved in browser local storage
-- PWA manifest and offline service worker shell
+## Update GitHub Pages
+Replace the existing repository-root `index.html`, `manifest.json`, and `sw.js` with these files. Keep them at the repository root, commit, then reopen the Home Screen app. The service worker cache version has changed to v0.2.
 
-## Important limitations in this prototype
-- Selected files are not copied into a permanent library; browser file access is temporary.
-- Folder-wide browsing and cloud account synchronization are not implemented.
-- The alarm checker runs only while the app is active. It is not a dependable background/wake-up alarm.
-- Web Push requires a deployed HTTPS site, Home Screen installation, user permission, a service worker, and a push backend. It is a later development stage.
+## iOS media notes
+Safari supports only video formats/codecs it can decode. MP4 with H.264 video and AAC audio is the safest choice. Some MOV, MKV, WebM, and unusual codecs may not play.
+Selected files are accessed through temporary browser object URLs; this is not permanent library storage.
+The image viewer fits the full image to the available screen area and does not crop it. Image zoom depends on Safari/iOS gesture behavior.
 
-## Run it
-Host these files on an HTTPS static host (for example, a GitHub Pages site or a static hosting service). Then on iPhone:
-1. Open the HTTPS site in Safari.
-2. Tap Share.
-3. Choose Add to Home Screen.
-4. Launch XP Mobile from the new Home Screen icon.
-
-For development, edit `index.html`, `manifest.json`, and `sw.js` in a browser-based code editor that supports static site deployment.
+The alarm remains foreground-only; this build does not add background alarm delivery or push notifications.

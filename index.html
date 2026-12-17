@@ -6,15 +6,15 @@
 <link rel="manifest" href="./manifest.json"><title>Windows XP Mobile</title>
 <style>
 :root{--silver:#ece9d8;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}html{background:#176eaa}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;overflow:hidden}html{background:#1945a5}
 body{font-family:Tahoma,Verdana,sans-serif;color:#111;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-button,input{font:inherit}#app{position:relative;width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);background:linear-gradient(145deg,#1683c7,#58b6dc 48%,#2376b7)}
+button,input{font:inherit}#app{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;overflow:hidden;padding-top:var(--safe-top);padding-bottom:0;background:linear-gradient(145deg,#1683c7,#58b6dc 48%,#2376b7)}
 #desktop{position:relative;flex:1;min-height:0;overflow:hidden;padding:12px 10px 8px}
 .icons{display:grid;grid-template-columns:repeat(3,76px);grid-auto-rows:82px;gap:8px 7px;align-content:start;justify-content:start;width:max-content;max-width:100%}
 .desktop-icon{width:76px;height:82px;border:1px solid transparent;background:transparent;color:white;text-shadow:1px 1px 2px #123;text-align:center;padding:4px 2px;border-radius:3px;display:flex;flex-direction:column;align-items:center;gap:3px;font:11px/1.15 Tahoma;overflow:hidden}
 .desktop-icon:active,.desktop-icon:focus{background:#174b9b88;border:1px dotted white;outline:0}
 .glyph{width:42px;height:42px;flex:none;font-size:34px;line-height:42px}.icon-label{width:100%;max-height:27px;overflow:hidden;overflow-wrap:anywhere}
-#taskbar{height:48px;min-height:48px;flex:none;background:linear-gradient(#3c8cf4,#2466d5 12%,#1c50bf 65%,#1945a5);border-top:1px solid #75aaff;display:flex;align-items:center;padding:4px 7px;gap:7px}
+#taskbar{height:calc(48px + var(--safe-bottom));min-height:calc(48px + var(--safe-bottom));flex:none;background:linear-gradient(#3c8cf4,#2466d5 12%,#1c50bf 65%,#1945a5);border-top:1px solid #75aaff;display:flex;align-items:center;padding:4px 7px calc(4px + var(--safe-bottom));gap:7px}
 #start{height:36px;min-width:92px;border:1px solid #22651b;border-radius:16px 8px 8px 16px;background:linear-gradient(#8be46b,#39a323 45%,#247b16);color:white;font:bold 15px Tahoma;box-shadow:inset 1px 1px #c5ffad}
 #tasklabel{color:white;font-size:11px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#clock{color:white;font-size:11px;padding:0 5px;white-space:nowrap}
 .window{position:absolute;left:3%;top:3%;width:94%;height:94%;background:var(--silver);border:1px solid #0831a7;border-radius:8px 8px 3px 3px;box-shadow:2px 4px 12px #1238;display:none;flex-direction:column;overflow:hidden;z-index:5}
